@@ -131,8 +131,8 @@ export interface RegistrationSubmission {
   name: string;
   email: string;
   hopeCitizen: "Yes" | "No";
-  batchNumber?: string;
-  teamMembers?: string;
+  batchNumber?: string | undefined;
+  teamMembers?: string | undefined;
 }
 
 export const registrationService = {
