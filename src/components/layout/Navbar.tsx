@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -75,6 +76,14 @@ export function Navbar({ brandName, ctaLabel, onCtaClick, ctaDisabled }: NavbarP
               </a>
             </li>
           ))}
+          <li>
+            <Link
+              to="/editions"
+              className="rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              Past Editions
+            </Link>
+          </li>
         </ul>
 
         <div className="flex items-center gap-2">
@@ -112,6 +121,15 @@ export function Navbar({ brandName, ctaLabel, onCtaClick, ctaDisabled }: NavbarP
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/editions"
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-secondary"
+              >
+                Past Editions
+              </Link>
+            </li>
           </ul>
           <button
             type="button"

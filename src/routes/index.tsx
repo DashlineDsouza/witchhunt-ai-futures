@@ -19,12 +19,12 @@ import { PreviousEditionsSection } from "@/components/sections/PreviousEditionsS
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CampaignFloater } from "@/components/sections/CampaignFloater";
 import { RegistrationModal } from "@/components/sections/RegistrationModal";
-import { hackathonService } from "@/services/hackathonService";
+import { getHomeContent } from "@/lib/content.functions";
 import { campaign, siteInfo } from "@/data/content";
 
 const homeContentQuery = queryOptions({
   queryKey: ["home-content"],
-  queryFn: () => hackathonService.getHomePageContent(),
+  queryFn: () => getHomeContent(),
   staleTime: 5 * 60_000,
 });
 
