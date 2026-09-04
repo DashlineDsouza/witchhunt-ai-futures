@@ -75,6 +75,8 @@ export interface Winner {
   /** 1 = winner, 2 = runner-up, 3 = special mention. */
   rank: number;
   award: "winner" | "runner-up" | "special-mention";
+  /** Edition year this team won in; drives the /editions archive. */
+  year?: number;
 }
 
 export interface Prize {
