@@ -68,48 +68,62 @@ export const getEdition = createServerFn({ method: "GET" })
 /* ---------- Excel row → typed content mappers ---------- */
 
 function toHackathon(row: Record<string, string>): Hackathon {
+  const theme = row["Theme"];
+  const highlighted = row["HighlightedWords"];
+  const statusNote = row["StatusNote"];
+  const finalEventDate = row["FinalEventDate"];
+  const eventLocation = row["EventLocation"];
+  const registrationDeadline = row["RegistrationDeadline"];
+  const heroImage = row["HeroImage"];
+  const heroVideoUrl = row["HeroVideoUrl"];
+  const outcomeSummary = row["OutcomeSummary"];
+
   return {
-    id: row["Id"] ?? row["Name"] ?? crypto.randomUUID(),
+    id: row["Id"] || row["Name"] || crypto.randomUUID(),
     year: Number(row["Year"] ?? 0),
     name: row["Name"] ?? "",
-    theme: row["Theme"] || undefined,
     headline: row["Headline"] ?? "",
-    highlightedWords: row["HighlightedWords"] || undefined,
     description: row["Description"] ?? "",
     status: (row["Status"] ?? "previous").toLowerCase() === "current" ? "current" : "previous",
-    statusNote: row["StatusNote"] || undefined,
-    finalEventDate: row["FinalEventDate"] || undefined,
-    eventLocation: row["EventLocation"] || undefined,
-    registrationDeadline: row["RegistrationDeadline"] || undefined,
-    heroImage: row["HeroImage"] || undefined,
-    heroVideoUrl: row["HeroVideoUrl"] || undefined,
-    outcomeSummary: row["OutcomeSummary"] || undefined,
+    ...(theme ? { theme } : {}),
+    ...(highlighted ? { highlightedWords: highlighted } : {}),
+    ...(statusNote ? { statusNote } : {}),
+    ...(finalEventDate ? { finalEventDate } : {}),
+    ...(eventLocation ? { eventLocation } : {}),
+    ...(registrationDeadline ? { registrationDeadline } : {}),
+    ...(heroImage ? { heroImage } : {}),
+    ...(heroVideoUrl ? { heroVideoUrl } : {}),
+    ...(outcomeSummary ? { outcomeSummary } : {}),
   };
 }
 
 function toTeamMember(row: Record<string, string>): TeamMember {
+  const image = row["Image"];
+  const linkedin = row["LinkedIn"];
   return {
-    id: row["Id"] ?? row["Name"] ?? crypto.randomUUID(),
+    id: row["Id"] || row["Name"] || crypto.randomUUID(),
     name: row["Name"] ?? "",
     role: row["Role"] ?? "",
-    image: row["Image"] || undefined,
-    linkedin: row["LinkedIn"] || undefined,
+    ...(image ? { image } : {}),
+    ...(linkedin ? { linkedin } : {}),
   };
 }
 
 function toWinner(row: Record<string, string>): Winner {
   const award = (row["Award"] ?? "winner").toLowerCase();
+  const image = row["Image"];
+  const year = row["Year"] ? Number(row["Year"]) : undefined;
   return {
-    id: row["Id"] ?? row["TeamName"] ?? crypto.randomUUID(),
+    id: row["Id"] || row["TeamName"] || crypto.randomUUID(),
     teamName: row["TeamName"] ?? "",
     theme: row["Theme"] ?? "",
     members: (row["Members"] ?? "")
       .split(/[|;,]/)
       .map((part) => part.trim())
       .filter(Boolean),
-    image: row["Image"] || undefined,
     rank: Number(row["Rank"] ?? 1),
     award: award === "runner-up" || award === "special-mention" ? award : "winner",
-    year: row["Year"] ? Number(row["Year"]) : undefined,
+    ...(image ? { image } : {}),
+    ...(year !== undefined && !Number.isNaN(year) ? { year } : {}),
   };
 }
