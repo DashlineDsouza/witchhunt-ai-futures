@@ -87,7 +87,7 @@ function Index() {
         <AwardsSection prizes={data.prizes} />
         <WinnersSection winners={data.winners} />
         <ImpactSection stats={data.stats} />
-        <TestimonialsSection testimonials={data.testimonials} />
+        <TestimonialsSection testimonials={data.testimonials ?? []} />
         <TeamSection team={data.team} />
         <ContributeSection donation={data.donation} mentor={data.mentorInfo} />
         <PartnersSection partners={data.partners} />
