@@ -46,8 +46,12 @@ function Media({ item }: { item: Testimonial }) {
   );
 }
 
-export function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
-  if (testimonials.length === 0) return null;
+export function TestimonialsSection({
+  testimonials = [],
+}: {
+  testimonials?: Testimonial[] | undefined;
+}) {
+  if (!testimonials || testimonials.length === 0) return null;
 
   return (
     <section id="testimonials" className="section-pad bg-secondary/40">
