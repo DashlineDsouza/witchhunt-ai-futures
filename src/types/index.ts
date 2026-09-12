@@ -191,6 +191,17 @@ export interface Campaign {
   enabled: boolean;
 }
 
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  /** Optional photo; falls back to a branded placeholder. */
+  image?: string;
+  /** Optional short video clip; takes priority over the image. */
+  videoUrl?: string;
+}
+
 export interface AboutContent {
   title: string;
   paragraphs: string[];

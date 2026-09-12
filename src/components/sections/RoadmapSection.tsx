@@ -1,6 +1,10 @@
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TimelineItem } from "@/types";
 
+/**
+ * Horizontal "progress track" roadmap on large screens, stacked cards on mobile.
+ * Deliberately different from the classic centred vertical timeline.
+ */
 export function RoadmapSection({ timeline }: { timeline: TimelineItem[] }) {
   return (
     <section id="roadmap" className="section-pad">
@@ -11,31 +15,47 @@ export function RoadmapSection({ timeline }: { timeline: TimelineItem[] }) {
           subtitle="From registration to demo day — every milestone in one place."
         />
 
-        <ol className="relative mx-auto max-w-3xl">
+        {/* Desktop: numbered track */}
+        <ol className="relative hidden gap-6 lg:grid lg:grid-cols-4">
           <span
-            className="absolute left-[1.375rem] top-2 bottom-2 w-px md:left-1/2"
+            className="absolute left-0 right-0 top-6 h-px"
             style={{ background: "var(--gradient-brand)" }}
             aria-hidden="true"
           />
           {timeline.map((item, index) => (
-            <li
-              key={item.id}
-              className={[
-                "relative pb-8 pl-14 last:pb-0 md:w-1/2 md:pl-0",
-                index % 2 === 0 ? "md:mr-auto md:pr-12 md:text-right" : "md:ml-auto md:pl-12",
-              ].join(" ")}
-            >
+            <li key={item.id} className="relative pt-16">
               <span
-                className={[
-                  "absolute left-4 top-1.5 grid size-4 place-items-center rounded-full ring-4 ring-background",
-                  index % 2 === 0 ? "md:-right-2 md:left-auto" : "md:-left-2",
-                ].join(" ")}
+                className="absolute left-0 top-0 grid size-12 place-items-center rounded-2xl font-display text-sm font-extrabold text-primary-foreground shadow-[var(--shadow-lift)]"
                 style={{ background: "var(--gradient-brand)" }}
                 aria-hidden="true"
-              />
-              <div className="card-base card-hover p-5">
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="card-base card-hover h-full p-5">
                 <p className="eyebrow text-primary">{item.date}</p>
-                <h3 className="mt-2 text-base font-extrabold text-card-foreground">
+                <h3 className="mt-2 text-base font-extrabold text-card-foreground">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        {/* Mobile / tablet: compact stepped list */}
+        <ol className="grid gap-4 lg:hidden">
+          {timeline.map((item, index) => (
+            <li key={item.id} className="card-base card-hover flex gap-4 p-5">
+              <span
+                className="grid size-10 shrink-0 place-items-center rounded-xl font-display text-xs font-extrabold text-primary-foreground"
+                style={{ background: "var(--gradient-brand)" }}
+                aria-hidden="true"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p className="eyebrow text-primary">{item.date}</p>
+                <h3 className="mt-1.5 text-base font-extrabold text-card-foreground">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">

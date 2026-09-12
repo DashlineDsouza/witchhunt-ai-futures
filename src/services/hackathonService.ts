@@ -18,6 +18,7 @@ import {
   timeline,
   tracks,
 } from "@/data/content";
+import { testimonials } from "@/data/testimonials";
 import { allHackathons, currentHackathon, previousHackathons, registrationConfig } from "@/data/hackathons";
 import { faqCategories, faqs } from "@/data/faqs";
 import { teamMembers } from "@/data/team";
@@ -36,6 +37,7 @@ import type {
   SessionRecording,
   SiteInfo,
   TeamMember,
+  Testimonial,
   TimelineItem,
   Track,
   Winner,
@@ -65,6 +67,7 @@ export const hackathonService = {
   getDonationInfo: (): Promise<DonationInfo> => resolve(donationInfo),
   getMentorVolunteerInfo: (): Promise<MentorVolunteerInfo> => resolve(mentorVolunteer),
   getRecordings: (): Promise<SessionRecording[]> => resolve(recordings),
+  getTestimonials: (): Promise<Testimonial[]> => resolve(testimonials),
   getCampaign: (): Promise<Campaign> => resolve(campaign),
   getSiteInfo: (): Promise<SiteInfo> => resolve(siteInfo),
 
@@ -85,6 +88,7 @@ export const hackathonService = {
       donation,
       mentorInfo,
       recordingList,
+      testimonialList,
       previous,
     ] = await Promise.all([
       this.getCurrentHackathon(),
@@ -101,6 +105,7 @@ export const hackathonService = {
       this.getDonationInfo(),
       this.getMentorVolunteerInfo(),
       this.getRecordings(),
+      this.getTestimonials(),
       this.getPreviousHackathons(),
     ]);
 
@@ -119,6 +124,7 @@ export const hackathonService = {
       donation,
       mentorInfo,
       recordings: recordingList,
+      testimonials: testimonialList,
       previousHackathons: previous,
     };
   },
