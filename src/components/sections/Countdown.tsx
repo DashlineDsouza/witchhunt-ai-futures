@@ -47,16 +47,29 @@ export function Countdown({ targetDate, className }: CountdownProps) {
 
   return (
     <div className={className}>
-      <p className="eyebrow mb-3 text-brand-pink">Countdown to Demo Day</p>
-      <ul className="flex flex-wrap gap-2.5 sm:gap-3">
-        {units.map((unit) => (
-          <li key={unit.label} className="card-glass min-w-20 px-4 py-3 text-center">
-            <span className="block font-display text-2xl font-extrabold tabular-nums md:text-3xl">
-              {String(unit.value).padStart(2, "0")}
-            </span>
-            <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-on-ink-muted">
-              {unit.label}
-            </span>
+      <p className="eyebrow mb-4 tracking-[0.28em] text-on-ink-muted">The countdown begins</p>
+      <ul className="flex flex-wrap items-stretch gap-3 sm:gap-4">
+        {units.map((unit, index) => (
+          <li key={unit.label} className="flex items-center gap-3 sm:gap-4">
+            <div className="card-glass relative min-w-[5.75rem] overflow-hidden px-5 py-4 text-center sm:min-w-28 sm:px-7 sm:py-5">
+              <span
+                className="absolute inset-x-0 top-0 h-px"
+                style={{ background: "var(--gradient-brand)" }}
+                aria-hidden="true"
+              />
+              <span className="gradient-text block font-display text-4xl font-extrabold tabular-nums leading-none sm:text-5xl">
+                {String(unit.value).padStart(2, "0")}
+              </span>
+              <span className="mt-2 block text-[0.6rem] font-bold uppercase tracking-[0.22em] text-on-ink-muted">
+                {unit.label}
+              </span>
+            </div>
+            {index < units.length - 1 ? (
+              <span className="hidden text-brand-pink/70 sm:block" aria-hidden="true">
+                <span className="block size-1 rounded-full bg-current" />
+                <span className="mt-1.5 block size-1 rounded-full bg-current" />
+              </span>
+            ) : null}
           </li>
         ))}
       </ul>

@@ -17,7 +17,7 @@ export const currentHackathon: Hackathon = {
     "Join India's largest women-led AI hackathon. Build scalable solutions across Education, Climate Action, Health, and Smart Cities.",
   status: "current",
   statusNote: "Stay Tuned for WitchHunt 2.0",
-  finalEventDate: "2026-06-13T09:00:00+05:30",
+  finalEventDate: "2027-01-30T09:00:00+05:30",
   eventLocation: "Virtual bootcamps · Finals in Bengaluru",
   registrationDeadline: "8th March 2026",
   heroImage: heroAsset.url,
