@@ -14,6 +14,7 @@ import { ImpactSection } from "@/components/sections/ImpactSection";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { ContributeSection } from "@/components/sections/ContributeSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { RecordingsSection } from "@/components/sections/RecordingsSection";
 import { PreviousEditionsSection } from "@/components/sections/PreviousEditionsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -86,6 +87,7 @@ function Index() {
         <AwardsSection prizes={data.prizes} />
         <WinnersSection winners={data.winners} />
         <ImpactSection stats={data.stats} />
+        <TestimonialsSection testimonials={data.testimonials} />
         <TeamSection team={data.team} />
         <ContributeSection donation={data.donation} mentor={data.mentorInfo} />
         <PartnersSection partners={data.partners} />
