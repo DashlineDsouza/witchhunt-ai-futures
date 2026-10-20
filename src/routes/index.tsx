@@ -72,6 +72,7 @@ function Index() {
         brandName={data.hackathon.name}
         ctaLabel={data.registration.ctaLabel}
         ctaDisabled={data.registration.state !== "open"}
+        registrationState={data.registration.state}
         onCtaClick={openRegistration}
       />
       <main>
