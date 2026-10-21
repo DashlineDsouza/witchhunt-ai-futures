@@ -18,6 +18,24 @@ interface NavbarProps {
   registrationState?: "open" | "closed" | "coming-soon";
 }
 
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
+// Kept for the existing footer's Explore links; the footer itself is unchanged.
+export const navItems: NavItem[] = [
+  { id: "about", label: "About", href: "#about" },
+  { id: "tracks", label: "Tracks", href: "#tracks" },
+  { id: "roadmap", label: "Roadmap", href: "#roadmap" },
+  { id: "awards", label: "Awards", href: "#awards" },
+  { id: "winners", label: "Winners", href: "#winners" },
+  { id: "team", label: "Team", href: "#team" },
+  { id: "faqs", label: "FAQs", href: "#faqs" },
+  { id: "contribute", label: "Contribute", href: "#contribute" },
+];
+
 const hackathonLinks = [
   { label: "Tracks & Themes", href: "#tracks" },
   { label: "Event Roadmap", href: "#roadmap" },
@@ -119,7 +137,7 @@ function RegistrationButton({
     <Button
       type="button"
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled ?? false}
       aria-label={stateLabel}
       className={cn(
         "btn-base btn-brand border-0",
