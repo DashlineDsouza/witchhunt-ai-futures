@@ -128,7 +128,7 @@ function RegistrationButton({
 }: {
   label: string;
   onClick: () => void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   state?: "open" | "closed" | "coming-soon";
   mobile?: boolean;
 }) {
