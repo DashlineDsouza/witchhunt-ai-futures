@@ -1,5 +1,5 @@
 # Current task
 
-- [x] Redesign the Past Editions archive index and year-detail pages only.
-- [x] Define the 2026 edition content and media placeholders for its future archive entry.
-- [x] Run one focused archive-page validation pass without changing the homepage or navbar.
+- [ ] Add a footer Terms & Conditions action that opens an animated, accessible pop-up.
+- [ ] Display the five conditions from the supplied 2026 reference image.
+- [ ] Verify opening, closing, and mobile fit in the running preview.

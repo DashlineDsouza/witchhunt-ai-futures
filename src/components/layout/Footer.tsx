@@ -1,6 +1,18 @@
+import { useState } from "react";
+import { Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
+import { Modal } from "@/components/ui/Modal";
 import { navItems } from "@/components/layout/Navbar";
 import type { SiteInfo } from "@/types";
+
+const terms = [
+  "Teams must consist of a minimum of 3 and a maximum of 5 participants, of which at least one member must be a HopeWorks student.",
+  "Each team must ensure that at least 50% of its members are women.",
+  "The contest will be conducted in two phases. Phase 1 will be conducted virtually.",
+  "Phase 2 will be limited to the finalists shortlisted from Phase 1. The final round of Phase 2 will be conducted in person in Bengaluru in May 2026.",
+  "All registration and participant data will be handled in compliance with applicable government regulations and data confidentiality standards.",
+];
 
 interface FooterProps {
   info: SiteInfo;
@@ -8,8 +20,11 @@ interface FooterProps {
 }
 
 export function Footer({ info, hackathonName }: FooterProps) {
+  const [termsOpen, setTermsOpen] = useState(false);
+
   return (
-    <footer className="surface-ink border-t border-brand-pink/30">
+    <>
+      <footer className="surface-ink border-t border-brand-pink/30">
       <div className="shell px-5 py-14 md:px-8 md:py-16">
         <div className="grid gap-12 border-b border-on-ink/15 pb-12 md:grid-cols-[minmax(0,1.4fr)_0.7fr_0.9fr] md:gap-10">
           <div>
@@ -92,13 +107,57 @@ export function Footer({ info, hackathonName }: FooterProps) {
         </div>
 
         <div className="flex flex-col gap-5 pt-6 text-sm text-on-ink-muted md:flex-row md:items-start md:justify-between">
-          <p>© {new Date().getFullYear()} {info.organisation}. All rights reserved.</p>
+          <div className="grid justify-items-start gap-2">
+            <p>© {new Date().getFullYear()} {info.organisation}. All rights reserved.</p>
+            <Button
+              type="button"
+              variant="link"
+              aria-haspopup="dialog"
+              onClick={() => setTermsOpen(true)}
+              className="h-auto rounded-none p-0 text-on-ink-muted hover:bg-transparent hover:text-on-ink"
+            >
+              Terms &amp; Conditions
+            </Button>
+          </div>
           <div className="max-w-xl md:text-right">
             <p className="font-semibold text-on-ink">{info.credit}</p>
             <p className="mt-1 text-xs leading-relaxed">{info.creditNote}</p>
           </div>
         </div>
-      </div>
-    </footer>
+        </div>
+      </footer>
+      <Modal
+        open={termsOpen}
+        onOpenChange={setTermsOpen}
+        title="Terms & Conditions"
+        description="WitchHunt · Women in Technology Challenge"
+        contentClassName="w-[min(42rem,92vw)]"
+      >
+        <div className="border-t border-border">
+          <div className="rounded-t-3xl bg-secondary/60 px-6 py-5 sm:px-8">
+            <p className="eyebrow text-primary">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              Event conditions
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Please review the conditions for the 2026 challenge.
+            </p>
+          </div>
+          <ol className="divide-y divide-border px-6 sm:px-8">
+            {terms.map((condition, index) => (
+              <li key={condition} className="flex gap-4 py-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                  {index + 1}
+                </span>
+                <p className="pt-1 text-sm leading-6 text-card-foreground">{condition}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-b-3xl border-t border-border bg-muted/50 px-6 py-4 text-xs leading-5 text-muted-foreground sm:px-8">
+            These conditions are shown as provided in the 2026 event reference.
+          </div>
+        </div>
+      </Modal>
+    </>
   );
 }
