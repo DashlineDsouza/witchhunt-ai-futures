@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Shared modal shells accept a `contentClassName` override for page-specific sizing and animation while keeping focus and dismissal behavior centralized.
